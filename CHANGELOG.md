@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 (2026-11-26)
+
+Its theme is set only from the platform's page (the security sweep of 2026-11-26). `theme` had no gate: the platform
+hands an ask from any program on this machine to a hook, so one request set the theme of every Liminal app's page.
+Now `PAGE_ONLY_HOOKS = ("theme",)`: another plugin's ask and an ask naming no one are refused in words, and the
+platform asks its login whether you are at its page before it asks the hook (liminal-platform 0.34.0). `status` and
+`present` stay reads anyone here may ask; the command line calls the method and is no ask. Tests: who is refused, and
+that no hook of its own is left undeclared. Needs liminal-libs>=1.66.0 (who asks a hook).
+
 ## 0.2.0 (2026-11-11)
 
 Its API on its page, plugin API 2.2 (the user: "each plugin should reflect the the API its attached to, and present

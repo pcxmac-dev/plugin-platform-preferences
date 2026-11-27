@@ -8,6 +8,11 @@ to, and present links that provide documentation"): Liminal's own UI preferences
 library's own pages on GitHub; local only, nothing is sent anywhere. It keeps nothing between two reads (api_facts: the
 contract's, {}).
 
+Who may ask its hooks (0.2.1; the sweep of 2026-11-26): `theme` changes every Liminal app's page, so it is asked only
+from the platform's page (PAGE_ONLY_HOOKS): another plugin's ask is refused, and the platform asks its login whether
+you are at the page. Before, any program on this machine could set the theme with one request to the platform. The
+command line calls the method and is no ask.
+
     python -m plugin_platform_preferences status | theme [NAME]
 """
 from __future__ import annotations
@@ -19,7 +24,7 @@ from liminal_libs.machines.plugin import MachinePlugin
 
 from .apis import APIS
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 
 class PreferencesPlugin(MachinePlugin):
@@ -33,6 +38,7 @@ class PreferencesPlugin(MachinePlugin):
     order = 740
     ICON = "sliders"
     HOOKS = (*MachinePlugin.HOOKS, "theme")
+    PAGE_ONLY_HOOKS = ("theme",)  # 0.2.1: a change, the platform's page's alone (never another plugin or a program)
 
     def __init__(self, path: Path | None = None):
         self._path = path  # the preferences' file; the library's (the data folder's ui.json) unless given

@@ -21,6 +21,7 @@ app's page on its next load.
 ## Its hooks
 
 `present` (always), `status` (the summary, the facts, `options`: the theme and its choices), `theme(name)`.
+`theme` is asked only from the platform's page (0.2.1, `PAGE_ONLY_HOOKS`): never by another plugin or a program.
 
 ## Its API
 

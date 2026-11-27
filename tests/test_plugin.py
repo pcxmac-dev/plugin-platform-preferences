@@ -7,7 +7,8 @@ import json
 import pytest
 
 import plugin_platform_preferences.__main__ as cli
-from liminal_libs import ui
+from liminal_libs import internal, ui
+from liminal_libs.apps import asking
 from plugin_platform_preferences import PreferencesPlugin
 
 
@@ -31,6 +32,20 @@ def test_the_platform_asks_it_by_name(tmp_path):
     p = PreferencesPlugin(path=tmp_path / "ui.json")
     assert {"present", "status", "theme"} <= set(p.interface()["hooks"])
     assert p.ask("theme", "paper")["theme"] == "Paper" and p.ask("status")["options"][0]["value"] == "paper"
+
+
+def test_the_theme_is_set_only_from_the_platforms_page(tmp_path):
+    """0.2.1: a change, held to the page by its own word; taken out, any plugin and any program could ask it."""
+    p = PreferencesPlugin(path=tmp_path / "ui.json")
+    assert internal.declared(p, "PAGE_ONLY_HOOKS") == ("theme",) and internal.problems(p) == []
+    assert asking.refusal(p, "theme", asking.PAGE) == ""
+    assert asking.refusal(p, "theme", "docker").startswith("preferences's theme is asked only from its page")
+    assert asking.refusal(p, "theme", None).startswith("preferences's theme is asked only from its page")
+    assert all(asking.refusal(p, hook, who) == "" for hook in ("status", "present") for who in (None, "docker"))
+    # every hook of its own says who may ask it: none is left to a default
+    own = [h for h in p.interface()["hooks"] if h not in ("setup", "run", "scan")]
+    said = {*internal.declared(p, "READ_HOOKS"), *internal.declared(p, "PAGE_ONLY_HOOKS")}
+    assert own and [h for h in own if h not in said] == []
 
 
 def test_the_command_line(tmp_path, monkeypatch, capsys):
